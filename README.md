@@ -29,7 +29,7 @@ Currently on v4 (final).
 - Configurable storage limit
 - Storage usage warnings when nearing capacity
 - Prevents files and rewrites from being created if storage is exceeded
-- Metadata that can update when a file is rewritten ('created' and 'modified')
+- Metadata that can update when a file is rewritten ('created' and 'modified') THIS WAS A GODDAMN PAIN IN THE ASS I WILL NEVER ADD METADATA AGAIN
 
 The simulator uses a simplified storage model where each character in a file's content represents 1 byte.
 

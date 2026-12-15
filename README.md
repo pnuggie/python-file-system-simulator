@@ -29,7 +29,7 @@ Currently on v4 (final).
 - Configurable storage limit
 - Storage usage warnings when nearing capacity
 - Prevents files and rewrites from being created if storage is exceeded
-- Metadata that can update when a file is rewritten ('created' and 'modified') THIS WAS A GODDAMN PAIN IN THE ASS I WILL NEVER ADD METADATA AGAIN
+- Metadata that can update when a file is rewritten ('created' and 'modified')...scroll down to see how it works and how I suffered! :D
 
 The simulator uses a simplified storage model where each character in a file's content represents 1 byte.
 
@@ -52,6 +52,13 @@ The system tracks total usage and prevents files being added if they exceed the 
 - Improved storage methods
 - Ability to edit more than just file content
 - Order by largest/smallest sized file
+
+## Metadata...oh metadata...
+Records are stored in plain text using pipe seperated fields parsed with `.split("|")` (e.g., `name|author|content|created|modified`).
+
+- **Why metadata was ~~THE WORST THING EVER~~ a bit tricky:** Rewriting a file meant unpacking each line by field position, preserving the original `created` value, updating only `modified` and `content`, and sorting it all back together without shifting indices.
+- **Known edge case:** Because `|` isn't escaped, typing a literal `|` inside file content or a filename will break it. You could even put an injection bug in it. That's not good.
+- **Next step if revisited:** Switching from manual `.split("|")` parsing to Python's built-in JSON module (or CSV with proper quoting) would make life easier, and remove any delimiter collisions that could theoretically happen. However, JSON scary (ok not really I'm just not confident enough to explore new stuff yet, we'll see soon).
 
 ## Why did I make this?
 ~~Because I wanted to~~ To practise Python programming while exploring how a simple file management system could be developed. The project has been expanded gradually to improve functionality, organisation, and usability.
